@@ -1,7 +1,7 @@
 # Mercadez — Mercado Nota Dez!
 
 <p align="center">
-  <strong>Uma solução digital para comparação de preços e fortalecimento do comércio local.</strong>
+  <strong>Uma solução digital para comparação de preços e fortalecimento do comércio local!</strong>
 </p>
 
 <p align="center">
