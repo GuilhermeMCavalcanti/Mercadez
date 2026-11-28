@@ -37,7 +37,7 @@ export default function Header({ onOpenMenu, menuOpen }) {
         </div>
 
         <div className="ml-auto flex items-center gap-2 xl:ml-0">
-          <Button to={account.to} variant="ghost" size="sm" leftIcon={<Icon name="user" size={18} />} className="max-sm:px-2.5">
+          <Button to={account.to} variant="ghost" size="sm" leftIcon={<Icon name="user" size={18} />} className="max-sm:px-2.5 bg-brand-300 hover:bg-brand-200">
             <span className="max-sm:sr-only">{account.label}</span>
           </Button>
           <Button to={NAV_CTA.to} variant="secondary" size="sm" className="hidden lg:inline-flex">

@@ -6,8 +6,8 @@ import { ROUTES } from './routes';
  */
 export const NAV_MAIN = [
   { label: 'Produtos', to: ROUTES.ofertas },
+  { label: 'Comparacao', to: ROUTES.comparacao },
   { label: 'Listas', to: ROUTES.listas },
-  { label: 'Sobre', to: ROUTES.sobre },
   { label: 'Fale conosco', to: ROUTES.faleConosco },
 ];
 

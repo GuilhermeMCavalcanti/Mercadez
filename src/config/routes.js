@@ -2,6 +2,7 @@
 export const ROUTES = {
   home: '/',
   ofertas: '/ofertas',
+  comparacao: '/comparacao',
   listas: '/listas',
   produtoNovo: '/listas/produto',
   login: '/login',

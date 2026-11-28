@@ -58,6 +58,45 @@ export const produtosApi = {
       .catch(() => []),
 };
 
+export const comparacaoApi = {
+  /**
+   * Busca todos os produtos correspondentes ao termo para comparacao.
+   * Percorre paginas ate esgotar os resultados (maximo 5000 itens).
+   * GET /produtos/buscar?q=…&limit=500&offset=…
+   */
+  async buscarTodos(q) {
+    const limite = 500;
+    let offsetAtual = 0;
+    const todos = [];
+    const idsVistos = new Set();
+
+    while (offsetAtual < 5000) {
+      const pagina = await request(
+        `${ENDPOINTS.produtosBuscar}${qs({ q, limit: limite, offset: offsetAtual })}`,
+      );
+      if (!pagina || pagina.length === 0) break;
+      let novosProdutos = 0;
+      for (const p of pagina) {
+        if (idsVistos.has(p.id)) continue;
+        idsVistos.add(p.id);
+        todos.push(p);
+        novosProdutos++;
+      }
+      if (novosProdutos === 0) break;
+      if (pagina.length < limite) break;
+      offsetAtual += pagina.length;
+    }
+
+    return todos.filter((p) => Number(p.preco) > 0);
+  },
+
+  /**
+   * Retorna todos os registros do mesmo produto em lojas diferentes.
+   * GET /produtos/{id}/comparacao
+   */
+  compararPorId: (id) => request(`${ENDPOINTS.produtos}/${id}/comparacao`),
+};
+
 export const ofertasApi = {
   /**
    * Lista as melhores ofertas (produtos com maior diferenca de preco entre lojas).

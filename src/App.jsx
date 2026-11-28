@@ -3,6 +3,7 @@ import { ROUTES } from './config/routes';
 import Layout from './components/layout/Layout';
 import CadastroAfiliadoPage from './pages/CadastroAfiliadoPage';
 import CadastroProdutoPage from './pages/CadastroProdutoPage';
+import ComparacaoPage from './pages/ComparacaoPage';
 import EmBrevePage from './pages/EmBrevePage';
 import FaleConoscoPage from './pages/FaleConoscoPage';
 import HomePage from './pages/HomePage';
@@ -20,6 +21,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path={ROUTES.home} element={<HomePage />} />
         <Route path={ROUTES.ofertas} element={<OfertasPage />} />
+        <Route path={ROUTES.comparacao} element={<ComparacaoPage />} />
         <Route path="/produto/:slug" element={<ProdutoPage />} />
         <Route path={ROUTES.listas} element={<ListasPage />} />
         <Route path={ROUTES.produtoNovo} element={<CadastroProdutoPage />} />

@@ -4,16 +4,23 @@ const STORAGE_KEY = 'usuarioLogado'; // mesma chave do auth.js original
 
 const AuthContext = createContext(null);
 
-function lerSessao() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-  } catch {
-    return null;
-  }
-}
+// ─── SESSÃO TEMPORÁRIA ────────────────────────────────────────────────────────
+// Usuário fixo enquanto o sistema de autenticação real não está ativo.
+// Para reestabelecer o login real: remova USUARIO_FIXO e descomente lerSessao().
+const USUARIO_FIXO = { id: 1, nome: 'Usuário', token: null };
+
+// function lerSessao() {
+//   try {
+//     return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+//   } catch {
+//     return null;
+//   }
+// }
+// ─────────────────────────────────────────────────────────────────────────────
 
 export function AuthProvider({ children }) {
-  const [usuario, setUsuario] = useState(lerSessao);
+  // Para reestabelecer auth real: troque USUARIO_FIXO por lerSessao
+  const [usuario, setUsuario] = useState(USUARIO_FIXO);
 
   const entrar = useCallback((dados) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
