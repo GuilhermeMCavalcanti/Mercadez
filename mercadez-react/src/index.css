@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   MERCADEZ — DESIGN TOKENS  (única fonte de verdade visual)
+   Personalidade: profissional · aconchegante · fácil de usar.
+   Âncora: o amarelo #FFA539 (brand-400) — mantido da identidade original.
+   Neutros são QUENTES (levemente amarronzados) para harmonizar com o amarelo.
+
+   Contraste (WCAG AA):
+     • texto escuro (strong) sobre brand-400  → ~8:1   ✔ botões e header
+     • brand-700 sobre branco                  → ~5:1   ✔ links e texto de destaque
+     • brand-400 NUNCA como cor de texto sobre fundo claro (≈2:1) ✘
+   ═══════════════════════════════════════════════════════════════════ */
+@theme {
+  /* ── Tipografia ───────────────────────────────────────────────── */
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala confortável (base 16px, entrelinha generosa) */
+  --text-xs: 0.8125rem;   /* 13px — legendas, metadados */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;   /* 15px — texto de apoio, tabelas */
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;      /* 16px — corpo */
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.35;
+  --text-title: 2rem;     /* título de página */
+  --text-title--line-height: 1.25;
+  --text-display: 2.75rem;/* hero */
+  --text-display--line-height: 1.12;
+
+  /* ── Marca (amarelo) ──────────────────────────────────────────── */
+  --color-brand-50: #fff8ec;
+  --color-brand-100: #ffefd0;
+  --color-brand-200: #ffdfa3;
+  --color-brand-300: #ffc66b;
+  --color-brand-400: #ffa539;  /* ★ amarelo essencial: preenchimentos, header, CTA */
+  --color-brand-500: #f28f12;  /* hover de preenchimento */
+  --color-brand-600: #d4780a;
+  --color-brand-700: #a85a06;  /* texto/ícone de destaque sobre claro (≥4.5:1) */
+  --color-brand-800: #7a4004;
+  --color-brand-900: #4a2802;
+
+  /* ── Superfícies ──────────────────────────────────────────────── */
+  --color-canvas: #fbf7f0;      /* fundo da página */
+  --color-surface: #ffffff;     /* cartões, campos */
+  --color-sunken: #f3ede3;      /* blocos rebaixados, tabelas, hover */
+  --color-inverse: #2b2118;     /* rodapé */
+
+  /* ── Texto ────────────────────────────────────────────────────── */
+  --color-strong: #241c12;      /* títulos, texto sobre amarelo */
+  --color-body: #3d3226;        /* corpo */
+  --color-muted: #6b5e4f;       /* secundário (≥4.5:1 sobre branco) */
+  --color-faint: #8a7c6b;       /* só decorativo/placeholder — não usar em texto essencial */
+  --color-on-inverse: #f3ede3;
+  --color-on-inverse-muted: #cdbfab;
+
+  /* ── Bordas ───────────────────────────────────────────────────── */
+  --color-line: #e6ddcf;
+  --color-line-strong: #cdbfab;
+
+  /* ── Semânticas (base = preenchimento/ícone · soft = fundo · ink = texto sobre soft) */
+  --color-success: #1f7a3d;
+  --color-success-soft: #e7f5ec;
+  --color-success-ink: #17592d;
+  --color-danger: #c62828;
+  --color-danger-soft: #fdecea;
+  --color-danger-ink: #9b1c1c;
+  --color-warning: #b26a00;
+  --color-warning-soft: #fff4d6;
+  --color-warning-ink: #7a4a00;
+  --color-info: #1d5fa8;
+  --color-info-soft: #e6f0fb;
+  --color-info-ink: #154a85;
+
+  /* ── Forma e elevação ─────────────────────────────────────────── */
+  --radius-control: 0.625rem;   /* botões, campos */
+  --radius-card: 1rem;          /* cartões e painéis */
+  --radius-pill: 9999px;
+  --shadow-soft: 0 1px 2px rgba(70, 45, 10, 0.06), 0 1px 1px rgba(70, 45, 10, 0.04);
+  --shadow-card: 0 4px 18px rgba(70, 45, 10, 0.08);
+  --shadow-raised: 0 10px 26px rgba(70, 45, 10, 0.13);
+  --shadow-pop: 0 18px 48px rgba(36, 28, 18, 0.22);
+
+  /* ── Layout ───────────────────────────────────────────────────── */
+  --container-page: 75rem;      /* max-w-page = 1200px */
+}
+
+/* Anel de foco: usa variável para poder ser trocado em fundos escuros */
+:root {
+  --focus-ring: var(--color-info);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem; /* não esconde âncoras atrás do header fixo */
+  }
+  body {
+    @apply bg-canvas font-sans text-base text-body antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-strong;
+  }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-strong);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Padrões de interação reutilizáveis */
+@utility hover-lift {
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raised);
+  }
+}
